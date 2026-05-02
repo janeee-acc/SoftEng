@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Enrolled</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">
+            <div class="green"></div>
+            <div class="blue"></div>
+        </div>
+        <div class="logo-text">Student Portal</div>
+    </div>
+
+    <div class="menu">
+        <a href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+
+        <a href="manage-grade.html">
+            <span class="material-symbols-outlined">analytics</span>
+            Grade
+        </a>
+
+        <a class="active" href="enrolled.html">
+            <span class="material-symbols-outlined">description</span>
+            Enrolled
+        </a>
+
+        <a href="courses.html">
+            <span class="material-symbols-outlined">add_box</span>
+            Courses
+        </a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="top">
+        <h2>Enrolled Courses</h2>
+    </div>
+
+    <div class="enrolled-section">
+        <div class="section-header">
+            <p>View your active academic enrollments and drop any courses if necessary.</p>
+        </div>
+
+        <div class="table-container">
+            <table class="enrolled-table">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Units</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="enrolledCoursesList">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+        const tableBody = document.getElementById('enrolledCoursesList');
+        tableBody.innerHTML = "";
+
+        if (enrolled.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #6d7f9b; padding: 20px;">No enrolled courses found.</td></tr>`;
+            return;
+        }
+
+        enrolled.forEach(course => {
+            const row = `
+                <tr>
+                    <td><strong>${course.code}</strong></td>
+                    <td>${course.title}</td>
+                    <td>${course.units}</td>
+                    <td><span class="status-badge enrolled">Enrolled</span></td>
+                    <td>
+                        <button class="drop-btn" onclick="dropCourse('${course.code}')">Drop</button>
+                    </td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+        });
+    });
+</script>
+
+</body>
+</html>

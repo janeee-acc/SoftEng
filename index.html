@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+    /* Spacing and Typography for the Header Group */
+
+    .section-header-group {
+
+        margin-top: 40px; /* Space between welcome and overview */
+
+    }
+
+
+
+    .section-title {
+
+        color: #0E2C75; /* Matches the dark blue of the welcome <h3> */
+
+        font-size: 18px;
+
+        font-weight: 600;
+
+        margin-bottom: 4px;
+
+    }
+
+
+
+    .section-subtitle {
+
+        color: #6d7f9b; /* Matches the grey-blue of the welcome <p> */
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+    }
+
+
+
+    /* User Dropdown Styles */
+
+    .user {
+
+        position: relative;
+
+        cursor: pointer;
+
+    }
+
+
+
+    .user-dropdown {
+
+        display: none;
+
+        position: absolute;
+
+        top: 110%;
+
+        right: 0;
+
+        background: #ffffff;
+
+        border: 1px solid #cfd6e4;
+
+        border-radius: 8px;
+
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+        z-index: 1000;
+
+        width: 160px;
+
+    }
+
+
+
+    .user-dropdown.show {
+
+        display: block;
+
+    }
+
+
+
+    .dropdown-item {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 12px 15px;
+
+        color: #1e2f5c;
+
+        text-decoration: none;
+
+        font-size: 14px;
+
+        transition: background 0.2s;
+
+    }
+
+
+
+    .dropdown-item:hover {
+
+        background: #f3f5f9;
+
+        color: #d63c4c;
+
+    }
+
+
+
+    .dropdown-item span {
+
+        font-size: 20px;
+
+    }
+
+</style>
+
+  
+
+</head>
+
+
+
+<body>
+
+
+
+    <nav class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <div class="green"></div>
+
+                <div class="blue"></div>
+
+            </div>
+
+            <div class="logo-text">Student Portal</div>
+
+        </div>
+
+
+
+        <div class="menu">
+
+            <a class="active" href="index.html">
+
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+
+            </a>
+
+            <a href="manage-grade.html">
+
+                <span class="material-symbols-outlined">analytics</span> Grade
+
+            </a>
+
+            <a href="enrolled.html">
+
+                <span class="material-symbols-outlined">description</span> Enrolled
+
+            </a>
+
+            <a href="courses.html">
+
+                <span class="material-symbols-outlined">add_box</span> Courses
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <main class="main">
+
+        
+
+        <header class="top">
+
+            <h2>Dashboard</h2>
+
+
+
+            <div class="user" onclick="toggleDropdown()">
+
+                <div class="profile">
+
+                    <span class="material-symbols-outlined">person</span>
+
+                </div>
+
+
+
+                <div class="user-info">
+
+                    <strong >Jane Gregori</strong><br>
+
+                    <span>Student</span>
+
+                </div>
+
+
+
+                <span class="material-symbols-outlined arrow">expand_more</span>
+
+
+
+                <div class="user-dropdown" id="userDropdown">
+
+                    <a href="#" class="dropdown-item" onclick="handleLogout()">
+
+                        <span class="material-symbols-outlined">logout</span>
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <section class="welcome">
+
+            <h3>Hello, Jane </span></h3>
+
+            <p>
+
+                Welcome to the Student Enrollment Portal. This system allows you to enroll in courses,
+
+                manage your subjects, and monitor your academic enrollment status in a structured and efficient manner.
+
+            </p>
+
+        </section>
+
+
+
+        <section class="section-header-group">
+
+            <h3 class="section-title">Your Academic Overview</h3>
+
+            <p class="section-subtitle">A quick summary of your current learning journey and academic status.</p>
+
+        </section>
+
+    <div class="cards">
+        <div class="card yellow">
+            <h4>Enrolled Courses</h4>
+            <div class="num">07</div>
+            <p>3 Major Courses</p>
+        </div>
+
+        <div class="card pink">
+            <h4>Available Courses</h4>
+            <div class="num">04</div>
+            <p>Eligible to Enroll</p>
+        </div>
+
+        <div class="card gray">
+            <h4>Prerequisite</h4>
+            <div class="num">05</div>
+            <p>Requires Prerequisites</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Function to show/hide the logout menu
+    function toggleDropdown() {
+        const dropdown = document.getElementById('userDropdown');
+        dropdown.classList.toggle('show');
+    }
+
+    // Close the dropdown if the user clicks outside of the user section
+    window.onclick = function(event) {
+        if (!event.target.closest('.user')) {
+            const dropdowns = document.getElementsByClassName("user-dropdown");
+            for (let i = 0; i < dropdowns.length; i++) {
+                let openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

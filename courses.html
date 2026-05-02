@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Courses</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">
+            <div class="green"></div>
+            <div class="blue"></div>
+        </div>
+        <div class="logo-text">Student Portal</div>
+    </div>
+
+    <div class="menu">
+        <a href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+
+        <a href="manage-grade.html">
+            <span class="material-symbols-outlined">analytics</span>
+            Grade
+        </a>
+
+        <a href="enrolled.html">
+            <span class="material-symbols-outlined">description</span>
+            Enrolled
+        </a>
+
+        <a class="active" href="courses.html">
+            <span class="material-symbols-outlined">add_box</span>
+            Courses
+        </a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="top">
+        <h2>Available Courses</h2>
+
+
+    </div>
+
+    <div class="courses-section">
+        <div class="section-header">
+            <p>Browse through the list of available courses. Make sure you meet the prerequisite requirements before enrolling.</p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-header">
+                    <span class="course-code">CS 101</span>
+                    <span class="course-units">3 Units</span>
+                </div>
+                <h4>Introduction to Computing</h4>
+                <p class="prereq">Prerequisite: <span>None</span></p>
+                <div class="capacity-bar">
+                    <div class="capacity-fill" style="width: 70%;"></div>
+                </div>
+                <div class="capacity-text">
+                    <span>Capacity: 28/40</span>
+                </div>
+                <button class="enroll-btn" onclick="alert">Enroll</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <span class="course-code">CS 102</span>
+                    <span class="course-units">3 Units</span>
+                </div>
+                <h4>Advanced Programming</h4>
+                <p class="prereq">Prerequisite: <span>CS 101</span></p>
+                <div class="capacity-bar">
+                    <div class="capacity-fill" style="width: 87%;"></div>
+                </div>
+                <div class="capacity-text">
+                    <span>Capacity: 35/40</span>
+                </div>
+                <button class="enroll-btn" onclick="alert">Enroll</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <span class="course-code">MTH 211</span>
+                    <span class="course-units">3 Units</span>
+                </div>
+                <h4>Discrete Mathematics</h4>
+                <p class="prereq">Prerequisite: <span>None</span></p>
+                <div class="capacity-bar">
+                    <div class="capacity-fill" style="width: 30%;"></div>
+                </div>
+                <div class="capacity-text">
+                    <span>Capacity: 12/40</span>
+                </div>
+                <button class="enroll-btn" onclick="alert">Enroll</button>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

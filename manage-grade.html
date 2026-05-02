@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Grade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <div class="green"></div>
+            <div class="blue"></div>
+        </div>
+        <div class="logo-text">Student Portal</div>
+    </div>
+
+    <div class="menu">
+        <a href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+
+        <a class="active" href="manage-grade.html">
+            <span class="material-symbols-outlined">analytics</span>
+            Grade
+        </a>
+
+        <a href="enrolled.html">
+            <span class="material-symbols-outlined">description</span>
+            Enrolled
+        </a>
+
+        <a href="courses.html">
+            <span class="material-symbols-outlined">add_box</span>
+            Courses
+        </a>
+    </div>
+
+</div>
+
+<div class="main">
+    <div class="top">
+        <h2>Manage Grade</h2>
+        
+    </div>
+
+    <div class="grade-section">
+        <div class="section-header">
+            <p>Review your academic records and input your current grades for enrolled courses.</p>
+        </div>
+
+        <div class="table-container">
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Units</th>
+                        <th>Grade Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  
+                   
+                    <tr>
+                        <td><strong>MTH 211</strong></td>
+                        <td>Discrete Mathematics</td>
+                        <td>3</td>
+                        <td>
+                            <input type="text" class="grade-input" value="" placeholder="e.g., 1.00">
+                        </td>
+                        <td>
+                            <button class="save-btn" onclick="alert">Save</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
